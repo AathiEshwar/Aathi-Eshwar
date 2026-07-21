@@ -355,29 +355,91 @@ footer{background:var(--s1);padding:2rem 3rem;display:flex;align-items:center;ju
   #hero{padding:0 1.4rem}
   .hgrid{grid-template-columns:1fr;gap:3rem}
   .hright{display:none}
-  .hh1{font-size:clamp(2.8rem,14vw,5rem)}
-  .hbtns{flex-direction:column;align-items:flex-start;gap:.6rem}
-  .hbtn{padding:.8rem 1.6rem;font-size:.55rem}
-  .sw{padding:4.5rem 1.4rem}
+  .hcontent{padding-top:6rem}
+  .htag{flex-wrap:wrap;row-gap:.4rem;font-size:.5rem}
+  .hh1{font-size:clamp(2.6rem,12vw,5rem);word-break:break-word}
+  .hsub{font-size:.85rem}
+  .hbtns{flex-direction:column;align-items:stretch;gap:.6rem}
+  .hbtn{padding:.85rem 1.6rem;font-size:.58rem;justify-content:center}
+  .rtrack{max-width:100%}
+  .sw{padding:4rem 1.4rem}
+  .stitle{font-size:clamp(2rem,8vw,3.2rem)}
   .twrap{padding:3rem 1.4rem}
   .tlogo{padding:.8rem 1.2rem;font-size:.85rem}
   .why4{grid-template-columns:1fr}
-  .csgrid{grid-template-columns:1fr}
-  .ctgrid{grid-template-columns:1fr}
+  .wcard{padding:1.8rem 1.5rem}
+  .csgrid{grid-template-columns:1fr;gap:1.5rem}
+  .cstitle{font-size:1.4rem}
+  .csthumb{height:220px}
+  .csbody{padding:1.6rem}
+  .ctgrid{grid-template-columns:1fr;gap:1.5rem}
   .tagrid{grid-template-columns:1fr}
+  .tacard{padding:2rem 1.5rem}
   .thgrid{grid-template-columns:1fr}
+  .thcard{padding:2rem 1.5rem}
   .procgrid{grid-template-columns:repeat(2,1fr)}
+  .procstep{padding:1.6rem .8rem}
+  .procnum{font-size:1.6rem}
   .toolsgrid{grid-template-columns:1fr 1fr}
-  .resumewrap{grid-template-columns:1fr;gap:3rem}
-  .exprow{grid-template-columns:1fr;gap:.8rem}
+  .toolgroup{padding:1.6rem 1.3rem}
+  .resumewrap{grid-template-columns:1fr;gap:2.5rem}
+  .resumecard{padding:2rem 1.6rem}
+  .rname{font-size:1.5rem}
+  .exprow{grid-template-columns:1fr;gap:.8rem;padding:2.2rem 0}
+  .exprole{font-size:1.2rem}
   .expr{padding-left:0;border-left:none;border-top:1px solid rgba(255,255,255,.05);padding-top:1rem}
   .aboutlayout{grid-template-columns:1fr;gap:3rem}
   .aphotowrap{max-width:240px;margin:0 auto}
+  .aintro{font-size:1.3rem}
+  .astats{grid-template-columns:repeat(3,1fr)}
+  .astv{font-size:1.9rem}
+  .ast{padding:1rem .7rem}
   .conlayout{grid-template-columns:1fr;gap:3rem}
-  footer{flex-direction:column;gap:1rem;text-align:center}
-  .tapipe{gap:1rem;flex-direction:column}
+  .conbig{font-size:clamp(1.8rem,9vw,3rem)}
+  footer{flex-direction:column;gap:1rem;text-align:center;padding:2rem 1.4rem}
+  .tapipe{gap:1rem;flex-direction:column;padding:1.5rem}
   .tastep::after{display:none}
   .cshero .csbody{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  nav{padding:.9rem 1.1rem}
+  .nlogo{font-size:.95rem}
+  #hero{padding:0 1.1rem}
+  .htag{font-size:.46rem;margin-bottom:1.8rem}
+  .hh1{font-size:clamp(2.1rem,11vw,3.4rem);letter-spacing:-.03em}
+  .hsub{font-size:.8rem;line-height:1.75}
+  .ritem{font-size:.62rem}
+  .sw{padding:3.2rem 1.1rem}
+  .stitle{font-size:clamp(1.7rem,7.5vw,2.6rem)}
+  .sub{font-size:.82rem}
+  .twrap{padding:2.5rem 1.1rem}
+  .tlabel{margin-bottom:2rem}
+  .tlogo{padding:.6rem .9rem;font-size:.72rem}
+  .wcard{padding:1.5rem 1.2rem}
+  .wtitle{font-size:.95rem}
+  .cstitle{font-size:1.2rem}
+  .csdesc,.ctdesc,.tabody,.thbody{font-size:.78rem}
+  .procgrid{grid-template-columns:1fr}
+  .procstep{text-align:left;display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem}
+  .procstep::after{content:none}
+  .procnum{margin-bottom:0}
+  .toolsgrid{grid-template-columns:1fr}
+  .resumecard{padding:1.6rem 1.2rem}
+  .rname{font-size:1.3rem}
+  .rsectbody{font-size:.76rem}
+  .exprole{font-size:1.05rem}
+  .expbullets li{font-size:.78rem}
+  .astats{grid-template-columns:repeat(3,1fr);gap:1px}
+  .astv{font-size:1.5rem}
+  .astl{font-size:.38rem}
+  .aintro{font-size:1.15rem}
+  .abody{font-size:.82rem}
+  .conbig{font-size:clamp(1.6rem,10vw,2.4rem)}
+  .consub{font-size:.82rem}
+  .clbl{font-size:.78rem}
+  .cico{width:30px;height:30px;font-size:.75rem}
+  .flogo{font-size:1.1rem}
+  .flinks{gap:1.2rem;flex-wrap:wrap;justify-content:center}
 }
 @media(min-width:769px) and (max-width:1100px){
   nav{padding:1.2rem 2rem}
