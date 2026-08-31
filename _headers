@@ -1,0 +1,9 @@
+# Netlify: hashed-by-name assets never change, so cache them hard.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
