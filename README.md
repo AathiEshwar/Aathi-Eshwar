@@ -27,9 +27,9 @@ URL hash in sync, so `#works` and `#contact` are shareable links.
 **Replacing an image:** drop a new file in `assets/`, keep the same filename, or
 update both the `src` and `srcset` on that `<img>`.
 
-**After any change, bump the cache version in `sw.js`** — change `realm-v1` to
-`realm-v2`. If you skip this, returning visitors keep seeing the old version
-until their cache expires.
+**Updating the site:** `index.html` is fetched network-first, so a fresh deploy
+shows up on the visitor's next load. Images are cache-first, so if you *replace an
+image under the same filename*, bump `realm-v2` to `realm-v3` in `sw.js`.
 
 ## Weight
 
