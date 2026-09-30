@@ -77,14 +77,14 @@ ul{list-style:none}
   -webkit-tap-highlight-color:transparent}
 .sky-orb:focus-visible{outline:2px solid var(--gold-light);outline-offset:8px}
 .sky-orb-body{position:relative;display:block;width:100%;height:100%;border-radius:50%;
-  background:#EAF2FB;
-  box-shadow:0 0 70px 22px rgba(190,220,250,.2),0 0 160px 60px rgba(120,170,220,.12);
-  transition:background .6s ease,box-shadow .6s ease,filter .3s ease}
+  background:#EAF2FB;--bite:51%;
+  -webkit-mask-image:radial-gradient(circle at 72% 34%,transparent var(--bite),#000 calc(var(--bite) + .7%));
+  mask-image:radial-gradient(circle at 72% 34%,transparent var(--bite),#000 calc(var(--bite) + .7%));
+  transition:--bite .8s var(--ease),background .6s ease}
+@property --bite{syntax:'<percentage>';inherits:false;initial-value:51%}
+.sky-orb{filter:drop-shadow(0 0 22px rgba(190,220,250,.5)) drop-shadow(0 0 64px rgba(120,170,220,.28));
+  transition:filter .6s ease}
 .sky-orb:hover .sky-orb-body{filter:brightness(1.07)}
-/* the crescent bite — retracts when the moon becomes a sun */
-.sky-orb-body::after{content:'';position:absolute;top:-15%;left:21%;width:100%;height:100%;
-  border-radius:50%;background:var(--night);box-shadow:-6px 4px 22px rgba(7,15,27,.9);
-  transition:opacity .5s ease,transform .7s var(--ease),background .6s ease}
 @keyframes orb-spin{to{transform:rotate(360deg)}}
 .sky-orb-rays{position:absolute;inset:-40%;border-radius:50%;opacity:0;pointer-events:none;
   background:repeating-conic-gradient(from 0deg,rgba(246,196,88,.55) 0deg 2.6deg,
@@ -239,8 +239,8 @@ ul{list-style:none}
 
 .map-note{text-align:center;margin-top:2.6rem;color:var(--text-muted);font-size:1rem}
 
-.stat-row{display:flex;flex-wrap:wrap;gap:1rem;margin:2.4rem 0 0}
-.stat-card{flex:1 1 140px;padding:1.1rem 1.2rem;border-radius:11px;
+.stat-row{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin:2.4rem 0 0}
+.stat-card{padding:1.1rem 1.2rem;border-radius:11px;
   border:1px solid var(--border);background:rgba(14,32,52,.42)}
 .stat-value{font-family:var(--font-display);font-weight:600;font-size:1.75rem;
   color:var(--gold-light)}
@@ -576,9 +576,8 @@ ul{list-style:none}
 [data-theme="light"] .spark{background:#C79A2E;box-shadow:0 0 6px 1px rgba(199,154,46,.45)}
 
 /* the orb becomes a sun */
-[data-theme="light"] .sky-orb-body{background:#FFD277;
-  box-shadow:0 0 60px 20px rgba(255,198,88,.4),0 0 150px 62px rgba(255,186,64,.22)}
-[data-theme="light"] .sky-orb-body::after{opacity:0;transform:translate(16px,-10px) scale(.55)}
+[data-theme="light"] .sky-orb-body{background:#FFD277;--bite:0%}
+[data-theme="light"] .sky-orb{filter:drop-shadow(0 0 26px rgba(255,198,88,.6)) drop-shadow(0 0 70px rgba(255,186,64,.32))}
 [data-theme="light"] .sky-orb-rays{opacity:1}
 
 /* glows that only read on a dark ground */
@@ -706,7 +705,7 @@ body,.sky,.dock,.contact-scroll,.sky-cloud{
   .gate-text{font-size:1rem}
   .btn{padding:.7rem 1.4rem;font-size:.84rem}
   .stat-row{gap:.6rem}
-  .stat-card{flex:1 1 calc(50% - .3rem);padding:.9rem}
+  .stat-card{padding:.9rem}
   .stat-value{font-size:1.45rem}
   .path-company{font-size:1.5rem}
   .path-facts dt{min-width:0;flex:0 0 100%}
@@ -732,7 +731,6 @@ body,.sky,.dock,.contact-scroll,.sky-cloud{
   .map-card::before{display:none}
   .pennant{width:100%}
   .pennant-blurb{display:block}
-  .stat-card{flex:1 1 100%}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
@@ -921,10 +919,10 @@ body,.sky,.dock,.contact-scroll,.sky-cloud{
       <blockquote class="about-quote">“I didn't start as a designer. I started as a player.”</blockquote>
 
       <div class="stat-row">
-        <div class="stat-card"><div class="stat-value" data-count="3">0+</div><div class="stat-label">Years in the craft</div></div>
-        <div class="stat-card"><div class="stat-value" data-count="12">0+</div><div class="stat-label">Projects shipped</div></div>
-        <div class="stat-card"><div class="stat-value" data-count="5">0+</div><div class="stat-label">Studios &amp; companies</div></div>
-        <div class="stat-card"><div class="stat-value" data-count="4">0+</div><div class="stat-label">Specializations</div></div>
+        <div class="stat-card"><div class="stat-value" data-count="3">3+</div><div class="stat-label">Years in the craft</div></div>
+        <div class="stat-card"><div class="stat-value" data-count="12">12+</div><div class="stat-label">Projects shipped</div></div>
+        <div class="stat-card"><div class="stat-value" data-count="5">5+</div><div class="stat-label">Studios &amp; companies</div></div>
+        <div class="stat-card"><div class="stat-value" data-count="4">4+</div><div class="stat-label">Specializations</div></div>
       </div>
       <div class="button-row" style="margin-top:2.2rem">
         <button class="btn" data-go="works">See the works</button>
@@ -1445,7 +1443,7 @@ body,.sky,.dock,.contact-scroll,.sky-cloud{
       catch (err) { /* no deep links here, but navigation is unaffected */ }
     }
 
-    if (viewId === 'map') runCounters();
+    if (viewId === 'about') runCounters();
     if (viewId === 'skills') fillRings();
   }
 
@@ -1456,6 +1454,7 @@ body,.sky,.dock,.contact-scroll,.sky-cloud{
     Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function(el){
       var target = parseInt(el.dataset.count, 10) || 0;
       if (prefersReducedMotion){ el.textContent = target + '+'; return; }
+      el.textContent = '0+';
       var current = 0;
       var step = Math.max(1, Math.ceil(target / 18));
       var timer = setInterval(function(){
