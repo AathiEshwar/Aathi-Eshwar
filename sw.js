@@ -1,6 +1,9 @@
 /* Offline cache for aathieshwar.netlify.app
-   Bump CACHE when you change any file, or visitors keep the old copy. */
-const CACHE = 'realm-v1';
+   - Pages (index.html) are NETWORK-FIRST: a fresh deploy shows up on the next load,
+     and the cached copy is only used when the visitor is offline.
+   - Images in /assets are CACHE-FIRST: they never change under the same filename.
+   Bump CACHE whenever you replace an image, so old copies are dropped. */
+const CACHE = 'realm-v2';
 const CORE = [
   './',
   './index.html',
@@ -20,23 +23,30 @@ self.addEventListener('activate', e => {
   );
 });
 
-/* Cache-first for our own assets, network-first for everything else. */
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.origin !== location.origin) return;   // let fonts go to the network
+  if (url.origin !== location.origin) return;            // fonts go straight to the network
+
+  const isPage = req.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('.html');
+
+  if (isPage) {
+    e.respondWith(
+      fetch(req)
+        .then(res => {
+          if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+          return res;
+        })
+        .catch(() => caches.match(req).then(hit => hit || caches.match('./index.html')))
+    );
+    return;
+  }
 
   e.respondWith(
-    caches.match(req).then(hit => {
-      if (hit) return hit;
-      return fetch(req).then(res => {
-        if (res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE).then(c => c.put(req, copy));
-        }
-        return res;
-      }).catch(() => caches.match('./index.html'));
-    })
+    caches.match(req).then(hit => hit || fetch(req).then(res => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+      return res;
+    }))
   );
 });
