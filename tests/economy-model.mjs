@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {economyModel,profiles} from '../dist/project-profile.js';
+import {projects} from '../dist/cases.js';
+assert.deepEqual(economyModel(100,50,250),{net:50,sessions:5,balances:[0,50,100,150,200,250,300,350],cost:250});
+assert.equal(economyModel(100,100,250).sessions,null);
+assert.equal(economyModel(50,200,100).sessions,null);
+assert.equal(economyModel(150,20,300).sessions,3);
+assert.equal(economyModel(250,0,100).sessions,1);
+assert.throws(()=>economyModel(-1,0,0));
+assert.deepEqual(Object.keys(profiles).sort(),Object.keys(projects).sort());
+assert.deepEqual(projects.tag.links,[['View on Google Play','https://play.google.com/store/apps/details?id=com.vikven.tag']]);
+assert.ok(!projects.tag.image);
+console.log('PASS: economy pacing, blocked economy, rounding, case profiles, official TAG listing.');
