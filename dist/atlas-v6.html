@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aathi Eshwar — Worlds of Play</title><meta name="description" content="Travel through the interactive game design portfolio of Aathi Eshwar: gameplay, systems, game UI/UX, and real-time technical art."><meta name="theme-color" content="#0b0d13">
+<link rel="preload" as="image" href="assets/atlas-concept.webp"><link rel="stylesheet" href="atlas.css"><script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head><body>
+<a class="skip" href="#world-navigation">Skip to project destinations</a>
+<main class="atlas" id="atlas">
+  <div class="canvas-shell" id="canvas-shell"><div class="fallback" id="fallback"><img id="fallback-image" src="assets/atlas-concept.webp" alt="Original concept illustration of five floating design worlds" fetchpriority="high"></div><div class="three-view" id="three-view" aria-hidden="true"></div></div>
+  <div class="scene-shade" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="signature" href="#hub" data-travel="hub" aria-label="Return to world atlas">ae<span>.</span></a>
+    <nav aria-label="Portfolio navigation"><button id="atlas-nav" class="nav-active" data-travel="hub">Atlas</button><button id="index-nav">Projects</button><button id="about-nav">About</button></nav>
+    <div class="top-actions"><a class="cv-link" href="assets/Aathi_Eshwar_Game_Designer.pdf" target="_blank" rel="noopener">Résumé</a><button id="contact-top" class="contact-top">Let's talk <i></i></button></div>
+  </header>
+  <div class="labels" id="world-labels" aria-label="Clickable world destinations"></div>
+  <section id="world-info" class="world-info" aria-labelledby="world-title">
+    <div id="world-kicker" class="world-kicker"><span id="world-marker"></span><span id="world-role">GAME DESIGNER · GAME UX · TECHNICAL ART</span></div>
+    <h1 id="world-title">Aathi<br>Eshwar<span>.</span></h1>
+    <p id="world-copy">I design the rules, worlds and experiences that make play meaningful.</p>
+    <div class="world-tags" id="world-tags"><span>3+ years in games</span><span>Available for opportunities</span></div>
+    <div class="world-actions"><button class="button primary" id="world-primary">Begin journey <span aria-hidden="true">›</span></button><button class="button secondary" id="world-secondary">Quick portfolio</button></div>
+    <p class="world-feedback" id="world-feedback" aria-live="polite"></p>
+    <button id="devlog" class="text-button" hidden>Watch actual development footage</button>
+    <a id="play-lab" class="text-button" href="playground.html#studio" hidden>Try playable design lab</a>
+  </section>
+  <div class="scene-tools" id="scene-tools"><button id="reset-view" title="Reset camera" aria-label="Reset camera">⟲</button><button id="motion-toggle" aria-pressed="false" title="Reduce motion">Motion <span>On</span></button></div>
+  <div class="scene-notice" id="scene-notice" aria-live="polite"><i></i><span id="notice-text">Preparing the interactive atlas</span><small id="notice-detail">Original concept art · no downloads required</small></div>
+  <div class="journey-indicator" id="journey-indicator" aria-live="polite" hidden><span></span><p id="journey-text">Travelling</p></div>
+  <footer class="destination-panel" id="world-navigation">
+    <div class="route-heading"><div><p id="route-title">EXPLORE THE WORLDS</p><span id="destination-help">Choose a destination</span></div><div class="route-prev-next"><button id="prev-world" aria-label="Previous world">‹</button><button id="next-world" aria-label="Next world">›</button></div></div>
+    <div class="destinations" role="group" aria-label="World destinations">
+      <button class="destination active" data-travel="hub" aria-pressed="true"><span class="dest-orb hub-orb"></span><span><strong>Atlas</strong><small>Overview</small></span></button>
+      <button class="destination" data-travel="tiny" aria-pressed="false"><span class="dest-orb tiny-orb"></span><span><strong>Tiny Trouble</strong><small>Gameplay</small></span></button>
+      <button class="destination" data-travel="tag" aria-pressed="false"><span class="dest-orb tag-orb"></span><span><strong>TAG Poker</strong><small>Game UX</small></span></button>
+      <button class="destination" data-travel="track" aria-pressed="false"><span class="dest-orb track-orb"></span><span><strong>Track Master</strong><small>Casual design</small></span></button>
+      <button class="destination" data-travel="systems" aria-pressed="false"><span class="dest-orb systems-orb"></span><span><strong>Systems</strong><small>Progression</small></span></button>
+      <button class="destination" data-travel="tech" aria-pressed="false"><span class="dest-orb tech-orb"></span><span><strong>Tech Art</strong><small>Real-time</small></span></button>
+    </div>
+  </footer>
+</main>
+<dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-shell"><button id="close-dialog" class="close-dialog" aria-label="Close detail">×</button><div id="dialog-body"></div></div></dialog>
+<noscript><p class="noscript">Explore my game design projects using the <a href="editorial-v5.html">accessible portfolio</a>, or <a href="assets/Aathi_Eshwar_Game_Designer.pdf">read my résumé</a>.</p></noscript>
+<script type="module" src="atlas-ui.js"></script>
+</body></html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aathi Eshwar | Design Playground</title>
+<meta name="description" content="Game design portfolio of Aathi Eshwar: gameplay systems, player experience, game UI and engine prototypes.">
+<meta name="theme-color" content="#f5f4f0">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="vignette.css">
+<link rel="stylesheet" href="editorial.css">
+<link rel="stylesheet" href="playground.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#lab">Skip to design lab</a>
+<header class="header">
+  <a class="brand" href="index.html" aria-label="Return to portfolio"><span class="signature">ae<span>.</span></span><span>Aathi Eshwar<br><small>Game Designer</small></span></a>
+  <nav aria-label="Main navigation"><a href="index.html#work">Portfolio</a><a href="#lab">Design lab</a><a href="index.html#about">About</a><a class="nav-cv" href="assets/Aathi_Eshwar_Game_Designer.pdf" target="_blank" rel="noopener">Résumé</a></nav>
+  <a class="contact-nav" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+</header>
+<main id="home">
+  <section class="hero shell" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow hero-name"><span class="status-dot"></span> AATHI ESHWAR <span class="hero-divider">/</span> GAME DESIGNER</p>
+      <h1 id="hero-title">Design<br>in <em>motion.</em></h1>
+      <p class="hero-desc">Explore the interactive Three.js studio or play a Tiny Trouble-inspired game design challenge.</p>
+      <div class="hero-actions"><a class="primary" href="index.html#work">Back to portfolio <span aria-hidden="true">↘</span></a><button id="hero-play" class="secondary" type="button">Play the 3D challenge <span aria-hidden="true">↗</span></button></div><a class="resume-link" href="assets/Aathi_Eshwar_Game_Designer.pdf" target="_blank" rel="noopener">View résumé (PDF) <span aria-hidden="true">↗</span></a>
+      <div class="availability"><span class="status-dot"></span> Open to game design opportunities <span class="tag-sep">·</span> Bengaluru, India</div>
+    </div>
+    <div class="studio" id="studio" aria-label="Interactive Three.js game design studio">
+      <div class="studio-header"><div class="studio-brand"><span class="studio-logo">ae.</span><div><strong>Interactive Studio</strong><span>THREE.JS / EXPLORE THE WORK</span></div></div><div class="studio-controls"><button id="studio-tour" class="studio-control" type="button" aria-label="Tour the design exhibits" title="Explore exhibits">Tour</button><button id="studio-reset" class="studio-control" aria-label="Reset camera" title="Reset view">Reset</button><button id="studio-expand" class="studio-control" aria-expanded="false" aria-label="Expand studio" title="Expand studio">⛶</button></div></div>
+      <div class="studio-view" id="studio-view">
+        <div class="studio-fallback" id="studio-fallback"><img src="assets/studio-gallery.webp" alt="Original concept illustration of a miniature game design exhibition" fetchpriority="high"><p>Loading the interactive studio…</p></div>
+        <div id="studio-canvas" class="studio-canvas" aria-hidden="true"></div>
+        <div class="studio-hint" id="studio-hint"><i></i> Drag to orbit <span>·</span> Scroll/pinch to zoom <span>·</span> Select an exhibit</div>
+        <div class="studio-labels" id="studio-labels" aria-label="Exhibit shortcuts"></div>
+        <div class="game-hud" id="game-hud" hidden>
+          <div class="game-hud-top">
+            <div><span class="game-kicker">TINY TROUBLE / DESIGN VIGNETTE</span><strong>Food <span id="game-food">0</span>/3</strong></div>
+            <div class="hazard-hud" id="game-hazard" data-phase="safe"><span class="hazard-dot"></span><strong id="game-hazard-title">SAFE</strong><small id="game-hazard-detail">Watch the warning</small></div>
+            <div class="game-clock"><span>TIME LEFT</span><strong id="game-time">40s</strong></div>
+            <button class="game-utility" id="game-pause" aria-label="Pause game" type="button">Ⅱ</button>
+          </div>
+          <div class="game-instructions" id="game-instructions"><span id="game-objective">Collect three crumbs, then return to the nest.</span><span>WASD / arrow keys or touch controls</span></div>
+          <div class="game-dpad" id="game-dpad" aria-label="Move ant">
+            <button type="button" class="dpad-up" data-move="up" aria-label="Move up">▲</button>
+            <button type="button" class="dpad-left" data-move="left" aria-label="Move left">◀</button>
+            <button type="button" class="dpad-down" data-move="down" aria-label="Move down">▼</button>
+            <button type="button" class="dpad-right" data-move="right" aria-label="Move right">▶</button>
+          </div>
+          <div class="game-overlay" id="game-overlay" hidden><div class="game-card" role="status" aria-live="polite">
+            <p id="game-overline" class="game-kicker">PLAYABLE DESIGN STUDY</p>
+            <h3 id="game-title">One ant. Three crumbs.</h3>
+            <p id="game-copy">Move through a kitchen floor, collect food and return to the green nest. The central broom zone is dangerous only during a sweep.</p>
+            <div class="game-takeaway" id="game-takeaway">Read the amber warning and use the covered routes around the hazard.</div>
+            <div class="game-card-actions"><button class="primary" id="game-start" type="button">Start run</button><button class="secondary" id="game-exit" type="button">Back to studio</button></div>
+          </div></div>
+        </div>
+      </div>
+      <div class="studio-dock" role="group" aria-label="Choose a design exhibit">
+        <button data-exhibit="overview" aria-pressed="true">Studio</button><button data-exhibit="tiny" aria-pressed="false">Tiny Trouble</button><button data-exhibit="tag" aria-pressed="false">Poker UX</button><button data-exhibit="track" aria-pressed="false">Track Master</button><button data-exhibit="trident" aria-pressed="false">Systems</button><button data-exhibit="sandman" aria-pressed="false">Tech Art</button>
+      </div>
+      <div class="studio-detail" aria-live="polite"><div><span id="studio-category" class="small-label">INTERACTIVE EXHIBITS</span><h2 id="studio-title">Explore the design studio.</h2><p id="studio-description">Select a project to explore its design breakdown.</p></div><div class="studio-detail-actions"><button class="studio-play" id="studio-play" type="button" hidden>Play 3D challenge</button><button class="studio-open" id="studio-open">View projects</button></div></div>
+      <p class="studio-credit">Original 3D exhibit · not actual game footage</p>
+    </div>
+  </section>
+  <section class="lab-wrap" id="lab"><div class="shell section lab-section">
+    <div class="section-head"><div><p class="eyebrow">INTERACTIVE DESIGN LAB</p><h2>Try the <em>design.</em></h2></div><p>Games are built on meaningful decisions. Try a tiny risk–reward scenario inspired by my design work on Tiny Trouble.</p></div>
+    <div class="lab">
+      <div class="lab-map" aria-label="Illustrative route diagram showing a safe detour and risky shortcut">
+        <div class="map-grid"></div><div class="map-label">KITCHEN FLOOR / DESIGN SIMULATION</div>
+        <div class="path safe-path" id="safe-path"><i></i><i></i><i></i></div><div class="path risky-path" id="risky-path"><i></i><i></i><i></i></div>
+        <div class="map-start"><span class="ant-mark">●</span><b>NEST</b></div><div class="map-end"><span class="food-mark">◆</span><b>FOOD</b></div>
+        <div class="safe-label">COVERED DETOUR</div><div class="risky-label">EXPOSED SHORTCUT</div>
+        <div class="hazard-mark"><span>!</span> BROOM ZONE</div><div id="map-token" class="map-token" aria-hidden="true"></div>
+        <div class="map-foot"><span><i class="legend safe"></i> Safer route</span><span><i class="legend risk"></i> Hazard exposure</span></div>
+      </div>
+      <div class="lab-controls">
+        <span class="small-label">DESIGN THE DECISION</span><h3>Reach the food without getting swept away.</h3><p>Select a route. Both get you to the same objective — with different trade-offs.</p>
+        <div class="route-options" role="group" aria-label="Choose a route">
+          <button class="route" data-route="safe" aria-pressed="true"><div class="route-icon">◈</div><div><b>Take cover</b><span>Longer route · low exposure</span></div><span class="radio"></span></button>
+          <button class="route" data-route="risky" aria-pressed="false"><div class="route-icon danger">!</div><div><b>Risk the shortcut</b><span>Faster route · high exposure</span></div><span class="radio"></span></button>
+        </div>
+        <div class="route-metrics"><div><span>TRAVEL TIME</span><strong id="time">12s</strong></div><div><span>HAZARD EXPOSURE</span><strong id="exposure">Low</strong></div></div>
+        <div id="timing-panel" class="timing-panel" hidden><span class="small-label">TIME YOUR DASH</span><div class="timing-track" aria-label="Timing meter. Dash when the marker reaches the green zone."><div class="safe-window"></div><i id="timing-marker"></i></div><p>Press Dash when the marker is inside the green zone.</p></div>
+        <button id="simulate" class="primary">Simulate my choice</button><div class="lab-result" id="result" aria-live="polite">The longer route gives the player more breathing room.</div>
+        <small>Illustrative mechanics and travel times, not measured gameplay data.</small>
+      </div>
+    </div>
+    <div class="lesson"><span class="small-label">DESIGN TAKEAWAY</span><p>A safer route must feel valuable without eliminating tension. A risky route should reward skill while clearly communicating danger. Neither choice should be an automatic winner.</p></div>
+  </div></section>
+<footer id="contact" class="footer"><div class="shell footer-inner"><div><p class="eyebrow">AATHI ESHWAR</p><h2>Explore the <em>portfolio.</em></h2><p>Game systems, game UX and technical art.</p><div class="hero-actions"><a class="primary" href="index.html#work">Selected work</a><a class="secondary" href="index.html#contact">Contact me</a></div></div></div></footer><button hidden id="feature-play" type="button">Play 3D challenge</button>
+</main>
+<dialog id="case-dialog" aria-labelledby="case-title"><div class="dialog-content"><button id="close-case" class="close-case" aria-label="Close case study">×</button><div id="case-body"></div></div></dialog>
+<script src="script.js" defer></script>
+<script type="module" src="studio.js"></script>
+</body>
+</html>

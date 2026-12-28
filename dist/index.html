@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Aathi Eshwar — Game Designer</title><meta name="description" content="Explore Aathi Eshwar’s game design, game UX and technical art portfolio through an interactive cinematic experience."><meta name="theme-color" content="#101416"><link rel="preload" as="image" href="assets/menu-world.webp"><link rel="stylesheet" href="vignette.css"><link rel="stylesheet" href="title-menu.css"><script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script></head>
+<body><a class="skip" href="#main-menu">Skip to portfolio navigation</a>
+<main class="title-screen" id="experience" data-screen="home">
+  <div class="cinema" aria-hidden="true"><div class="cinema-layer current" id="image-a" style="--art:url('assets/menu-world.webp')"></div><div class="cinema-layer" id="image-b"></div><div id="cinema-gl" class="cinema-gl"></div><div class="cinema-grade"></div><div class="cinema-grain"></div></div>
+  <header class="masthead"><button class="brand" data-screen="home" aria-label="Return to main menu"><span class="monogram">AE<span>.</span></span><span class="brand-name">AATHI ESHWAR<br><span>GAME DESIGN</span></span></button><div class="masthead-actions"><span class="availability"><i></i> Available for opportunities</span><a class="resume" href="assets/Aathi_Eshwar_Game_Designer.pdf" target="_blank" rel="noopener">Résumé <span>PDF</span></a></div></header>
+  <section class="screen home-screen" id="home-screen" aria-labelledby="main-title">
+    <div class="home-content">
+      <p class="role">GAME DESIGN <span>·</span> GAME UX <span>·</span> TECHNICAL ART</p>
+      <h1 id="main-title">AATHI<br>ESHWAR<span>.</span></h1>
+      <p class="mission">Designing meaningful play.</p>
+      <nav class="title-menu" id="main-menu" tabindex="-1" aria-label="Main menu">
+        <button class="menu-item selected" data-screen="work"><span class="menu-mark"></span><span>Explore work<small>Case studies &amp; projects</small></span><span class="menu-chevron" aria-hidden="true">›</span></button>
+        <button class="menu-item" data-screen="play"><span class="menu-mark"></span><span>Play prototype<small>Interactive design challenge</small></span><span class="menu-chevron" aria-hidden="true">›</span></button>
+        <button class="menu-item" data-screen="about"><span class="menu-mark"></span><span>About me<small>Experience &amp; skills</small></span><span class="menu-chevron" aria-hidden="true">›</span></button>
+        <button class="menu-item" data-screen="contact"><span class="menu-mark"></span><span>Get in touch<small>Let’s build a game</small></span><span class="menu-chevron" aria-hidden="true">›</span></button>
+      </nav>
+    </div>
+    <div class="scene-caption"><span>AI-ASSISTED CONCEPT ENVIRONMENT</span><p>Interactive title screen</p></div>
+  </section>
+  <section class="screen work-screen" id="work-screen" hidden aria-labelledby="work-heading">
+    <div class="work-nav"><p class="section-label">PORTFOLIO</p><h2 id="work-heading">Select a project.</h2><div class="project-list" id="project-list" role="group" aria-label="Featured projects"></div><button id="all-projects" class="other-projects">View all 10 projects</button><label class="mobile-project-label" for="project-select">Choose project</label><select id="project-select" class="mobile-project-select" aria-label="Choose project"></select></div>
+    <article class="project-preview" id="project-preview"><span class="section-label" id="project-type"></span><h2 id="project-title"></h2><p id="project-intro"></p><div class="project-tags" id="project-tags"></div><div class="project-profile" id="project-profile"></div><div class="project-actions"><button class="action primary" id="project-case">View case study</button><a class="action quiet" id="project-extra" href="#play" hidden></a></div><p id="art-credit" class="art-credit"></p></article>
+  </section>
+  <section class="screen about-screen profile-screen" id="about-screen" hidden aria-labelledby="about-heading">
+    <figure class="profile-portrait">
+      <img src="assets/profile-portrait.webp" alt="Aathi Eshwar in an office setting" width="900" height="1350" loading="lazy" decoding="async">
+      <figcaption><span>Bengaluru, India</span><small>Open to remote work and relocation</small></figcaption>
+    </figure>
+    <div class="profile-content">
+      <div class="profile-heading">
+        <p class="section-label">GAME DESIGNER</p>
+        <h2 id="about-heading">Aathi Eshwar<span>.</span></h2>
+        <p class="profile-lead">I design games around meaningful player decisions, balanced systems and long-term engagement — from early concepts and prototyping to implementation and playtesting.</p>
+      </div>
+      <div class="profile-disciplines" aria-label="Design specialisations"><span>Gameplay &amp; systems</span><span>Economy &amp; progression</span><span>LiveOps &amp; monetisation</span><span>Game UX</span></div>
+      <div class="career-block">
+        <div class="profile-section-title"><h3>Career journey</h3><span>3+ years in games</span></div>
+        <ol class="profile-timeline">
+          <li><time datetime="2026">Jan – Oct 2026</time><div><strong>Vikven Entertainment</strong><span>Game UI/UX Designer</span></div><p>F2P features, LiveOps &amp; player journeys</p></li>
+          <li><time datetime="2024-07">Jul 2024 – Jun 2025</time><div><strong>Tridentverse</strong><span>Game Designer &amp; 3D Generalist</span></div><p>Game systems, reward balance &amp; GDD</p></li>
+          <li><time datetime="2024-02">Feb – May 2024</time><div><strong>Dumadu Studios</strong><span>Junior Game Designer</span></div><p>Casual gameplay, pacing &amp; playtesting</p></li>
+          <li><time datetime="2023-03">Mar 2023 – Feb 2024</time><div><strong>Tawasol</strong><span>Game Designer &amp; Technical Artist</span></div><p>Strategy systems &amp; Unreal Engine</p></li>
+          <li><time datetime="2022-11">Nov 2022 – Feb 2023</time><div><strong>Strall Pvt. Ltd.</strong><span>Technical Artist Intern</span></div><p>Game UI assets &amp; engine integration</p></li>
+        </ol>
+      </div>
+      <div class="profile-toolkit">
+        <div><h3>Toolkit</h3><p>Unity · Unreal Engine · Figma · Cocos · Blender · Maya · Houdini</p></div>
+        <div><h3>Education</h3><p>Game Design &amp; Development, Jain University</p></div>
+      </div>
+      <div class="profile-actions"><a class="action primary" href="assets/Aathi_Eshwar_Game_Designer.pdf" target="_blank" rel="noopener">View résumé</a><button class="action quiet" data-screen="contact">Get in touch</button></div>
+    </div>
+  </section>
+  <section class="screen contact-screen" id="contact-screen" hidden aria-labelledby="contact-heading"><div class="contact-content"><p class="section-label">AVAILABLE FOR NEW OPPORTUNITIES</p><h2 id="contact-heading">Let’s make<br>something<br>worth playing.</h2><p>Open to game design, systems &amp; economy, LiveOps, game UI/UX and technical art roles, as well as paid freelance collaborations.</p><a class="email" href="mailto:athie281@gmail.com">athie281@gmail.com</a><div class="project-actions"><a class="action primary" href="mailto:athie281@gmail.com">Send email</a><a class="action quiet" href="https://www.linkedin.com/in/aathi-eshwar-b802b11a5" target="_blank" rel="noopener">LinkedIn</a><a class="action quiet" href="https://www.behance.net/aathieshwar" target="_blank" rel="noopener">Behance</a></div></div></section>
+  <section class="screen play-screen" id="play-screen" hidden aria-labelledby="play-heading"><div class="play-heading"><div><p class="section-label">PLAYABLE DESIGN STUDY</p><h2 id="play-heading">Tiny Trouble</h2><p>Risk, timing and route choice · Original portfolio challenge, not the Unity build.</p></div><button class="action quiet" id="play-case">View case study</button></div><div class="studio-view" id="studio-view" tabindex="-1"><div class="play-canvas" id="play-canvas"></div><div class="play-loading" id="play-loading">Preparing the challenge…</div>        <div class="game-hud" id="game-hud" hidden>
+          <div class="game-hud-top">
+            <div><span class="game-kicker">TINY TROUBLE / DESIGN VIGNETTE</span><strong>Food <span id="game-food">0</span>/3</strong></div>
+            <div class="hazard-hud" id="game-hazard" data-phase="safe"><span class="hazard-dot"></span><strong id="game-hazard-title">SAFE</strong><small id="game-hazard-detail">Watch the warning</small></div>
+            <div class="game-clock"><span>TIME LEFT</span><strong id="game-time">40s</strong></div>
+            <button class="game-utility" id="game-pause" aria-label="Pause game" type="button">Ⅱ</button>
+          </div>
+          <div class="game-instructions" id="game-instructions"><span id="game-objective">Collect three crumbs, then return to the nest.</span><span>WASD / arrow keys or touch controls</span></div>
+          <div class="game-dpad" id="game-dpad" aria-label="Move ant">
+            <button type="button" class="dpad-up" data-move="up" aria-label="Move up">▲</button>
+            <button type="button" class="dpad-left" data-move="left" aria-label="Move left">◀</button>
+            <button type="button" class="dpad-down" data-move="down" aria-label="Move down">▼</button>
+            <button type="button" class="dpad-right" data-move="right" aria-label="Move right">▶</button>
+          </div>
+          <div class="game-overlay" id="game-overlay" hidden><div class="game-card" role="status" aria-live="polite">
+            <p id="game-overline" class="game-kicker">PLAYABLE DESIGN STUDY</p>
+            <h3 id="game-title">One ant. Three crumbs.</h3>
+            <p id="game-copy">Move through a kitchen floor, collect food and return to the green nest. The central broom zone is dangerous only during a sweep.</p>
+            <div class="game-takeaway" id="game-takeaway">Read the amber warning and use the covered routes around the hazard.</div>
+            <div class="game-card-actions"><button class="primary" id="game-start" type="button">Start run</button><button class="secondary" id="game-exit" type="button">Return to menu</button></div>
+          </div></div>
+        </div>
+</div></section>
+  <footer class="footbar"><button id="back-menu" class="back-menu" hidden><kbd>Esc</kbd> Main menu</button><span id="home-hint" class="key-hint"><kbd>↑</kbd><kbd>↓</kbd> Navigate <kbd>Enter</kbd> Select</span><div class="foot-right"><button id="motion" class="motion" aria-pressed="false">Motion <span>On</span></button><a href="assets/Aathi_Eshwar_Game_Designer.pdf" target="_blank" rel="noopener">Download CV</a></div></footer>
+</main>
+<dialog id="details" aria-labelledby="detail-title"><div class="detail-shell"><div class="detail-toolbar"><button id="detail-back" class="detail-back" hidden>Back to project library</button><button id="close-detail" class="close-detail" aria-label="Close case study">×</button></div><div id="detail-body"></div></div></dialog>
+<noscript><p class="noscript">Browse the <a href="editorial-v5.html">accessible portfolio</a> or <a href="assets/Aathi_Eshwar_Game_Designer.pdf">view the résumé</a>.</p></noscript><script type="module" src="title-menu.js"></script></body></html>
